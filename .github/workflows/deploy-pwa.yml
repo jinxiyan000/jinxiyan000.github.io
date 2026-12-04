@@ -1,0 +1,31 @@
+name: deploy-pwa
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 获取 PWA 包
+        run: |
+          curl -L --fail --retry 3 -o pwa.zip "https://aka.doubaocdn.com/s/TdCVeew6ym"
+          unzip -o pwa.zip -d app
+          ls -la app
+
+      - name: 写入站点并提交
+        run: |
+          cp -f app/* .
+          rm -rf app pwa.zip
+          git config user.name "pwa-deploy-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "deploy 法考行政法 PWA" || echo "no changes"
+          git push
