@@ -16,7 +16,7 @@ jobs:
 
       - name: 获取 PWA 包
         run: |
-          curl -L --fail --retry 3 -o pwa.zip "https://aka.doubaocdn.com/s/TdCVeew6ym"
+          curl -L --fail --retry 3 -o pwa.zip "https://aka.doubaocdn.com/s/E9gVVwqjLa"
           unzip -o pwa.zip -d app
           ls -la app
 
